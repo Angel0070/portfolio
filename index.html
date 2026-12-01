@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Влад — веб-разработчик: сайты и веб-приложения на чистом коде</title>
+<meta name="description" content="Делаю сайты и веб-приложения на React, Next.js и Node.js. Портфолио, стек, контакты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FB;--surface:#FFFFFF;--ink:#0E1630;--muted:#566080;--line:#DCE0EE;--brand:#2038FF;--coral:#FF5A36;--soft:#E7EBFF;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F20;--surface:#121A33;--ink:#EEF1FF;--muted:#9BA6C6;--line:#222C4A;--soft:#18224A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0F20;--surface:#121A33;--ink:#EEF1FF;--muted:#9BA6C6;--line:#222C4A;--soft:#18224A;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{background:#0C1322;color:#fff;padding-top:env(safe-area-inset-top,0px);border-radius:0 0 36px 36px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font:700 19px var(--display);text-decoration:none}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;opacity:.8}nav a:hover{opacity:1}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 96px}
+h1{font:700 clamp(36px,6.4vw,72px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 24px}
+h1 span{display:block;overflow:hidden}
+h1 b{display:block;font-weight:700;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2) b{animation-delay:.12s}h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.lead{max-width:46ch;margin:0 0 28px;font-size:19px;opacity:.88}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 32px}
+.pills span{padding:6px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.45);font-size:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.fan{position:relative;height:380px;perspective:900px}
+.mini{position:absolute;left:50%;top:50%;width:min(270px,64%);aspect-ratio:3/4;margin:-140px 0 0 -135px;border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 24px 50px rgba(5,10,60,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.mini i{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.4);margin-bottom:8px}
+.mini i:nth-child(2){width:70%}.mini i:nth-child(3){width:45%}
+.mini strong{font:700 17px var(--display)}
+.m1{background:linear-gradient(150deg,#FF4FA3,#7B2FF7);transform:rotate(-9deg) translateX(-34%)}
+.m2{background:linear-gradient(150deg,#111827,#374151);transform:rotate(7deg) translateX(34%)}
+.m3{background:linear-gradient(150deg,#00C2FF,#2F5BFF);transform:none;z-index:2}
+.fan:hover .m1{transform:rotate(-14deg) translateX(-62%)}.fan:hover .m2{transform:rotate(12deg) translateX(62%)}.fan:hover .m3{transform:translateY(-12px)}
+section{padding:84px 0 0}
+h2{font:700 clamp(26px,4vw,40px)/1.12 var(--display);letter-spacing:-.02em;margin:0 0 14px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:58ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{font:500 15px var(--body);padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:22px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,border-color .2s}
+.card:first-child{grid-column:span 2}
+.card:hover{transform:translateY(-4px);border-color:var(--brand)}
+.shot{position:relative;aspect-ratio:16/10;color:#fff;overflow:hidden}
+.card:first-child .shot{aspect-ratio:2/1}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.mk{position:absolute;inset:14% 12% auto;display:grid;gap:9px}
+.mk i{height:11px;border-radius:6px;background:rgba(255,255,255,.4)}.mk i:nth-child(2){width:65%}.mk i:nth-child(3){width:40%;height:26px;background:rgba(255,255,255,.75)}
+.shot em{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:13px;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.35)}
+.open{position:absolute;right:14px;bottom:12px;font-size:13px;font-weight:600;padding:5px 13px;border-radius:99px;background:#fff;color:#0E1630;opacity:0;transform:translateY(6px);transition:.2s}
+.card:hover .open,.card:focus-visible .open{opacity:1;transform:none}
+.body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font:700 19px/1.25 var(--display)}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tags span{font-size:13px;padding:3px 11px;border-radius:99px;background:var(--soft)}
+.links{display:flex;gap:18px;font-weight:600;font-size:15px;padding-top:6px}.links a{color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .links a{color:#8EA2FF}}
+.svc{border-top:1.5px solid var(--line)}
+.svc div{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;padding:26px 14px;border-bottom:1.5px solid var(--line);transition:background .2s}
+.svc div:hover{background:var(--surface)}
+.svc h3{margin:0;font:700 clamp(18px,2.4vw,24px) var(--display)}.svc p{margin:0;color:var(--muted)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.stack div{background:var(--surface);border-radius:22px;padding:24px;border:1.5px solid var(--line)}
+.stack h3{margin:0 0 8px;font:700 16px var(--display)}.stack p{margin:0;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;max-width:720px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--line)}
+ol.steps li::before{content:counter(s);font:700 28px var(--display);color:var(--brand)}
+.contact{background:var(--brand);color:#fff;border-radius:36px;padding:64px 40px;margin:84px 0 40px}
+.contact h2{font-size:clamp(28px,5vw,52px)}.contact .sub{color:inherit;opacity:.88}
+footer{padding:0 0 100px;color:var(--muted);font-size:14px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;padding:14px 22px;border-radius:99px;background:var(--coral);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(255,90,54,.4)}
+dialog{width:min(900px,94vw);max-height:92vh;overflow:auto;padding:22px;border:0;border-radius:28px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(6,10,30,.65)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.dhead h3{margin:0;font:700 clamp(19px,3vw,26px)/1.2 var(--display)}
+.x{font:400 26px/1 var(--body);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+.gal{position:relative}
+.stage{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--bg);display:grid;place-items:center;color:#fff;text-align:center}
+.stage img{width:100%;height:100%;object-fit:contain}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0E1630;font:400 26px/1 var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#prev{left:12px}#next{right:12px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.thumbs button{flex:none;width:88px;height:54px;border-radius:10px;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:var(--bg);opacity:.7}
+.thumbs button[aria-current="true"]{border-color:var(--coral);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dinfo{display:grid;gap:12px;margin-top:10px}.dinfo p{margin:0;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-bottom:70px}.fan{height:330px}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.svc div{grid-template-columns:1fr;gap:6px}nav{gap:16px}.contact{padding:44px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<header><a class="logo" href="#top">Влад</a><nav><a href="#projects">Проекты</a><a href="#services">Услуги</a><a href="#stack">Стек</a><a href="#contact">Контакты</a></nav></header>
+<main id="top"><div class="hero">
+<div>
+<h1><span><b>Сайты и</b></span><span><b>приложения</b></span><span><b>на чистом коде</b></span></h1>
+<p class="lead">Я Влад, веб-разработчик. Делаю магазины, кабинеты, сайты для малого бизнеса и Telegram Mini App. Пишу сам, без конструкторов, от макета до запуска.</p>
+<div class="pills"><span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span></div>
+<div class="btns"><a class="btn main" href="#contact">Обсудить проект</a><a class="btn" href="#projects">Смотреть работы</a></div>
+</div>
+<div class="fan" aria-hidden="true">
+<div class="mini m1"><div><i></i><i></i><i></i></div><strong>Магазин</strong></div>
+<div class="mini m2"><div><i></i><i></i><i></i></div><strong>Барбершоп</strong></div>
+<div class="mini m3"><div><i></i><i></i><i></i></div><strong>Приложение</strong></div>
+</div>
+</div></main>
+</div>
+<div class="wrap">
+<section id="projects">
+<h2>Проекты</h2>
+<p class="sub">Клоны Telegram, Trello, Wildberries и LinkedIn — учебные демо, чтобы показать, как я строю интерфейсы и логику. Сайты барбершопов сделаны как примеры для малого бизнеса. Нажмите на проект, чтобы открыть его и полистать скриншоты.</p>
+<div class="chips" role="group" aria-label="Фильтр проектов">
+<button class="chip" data-f="all" aria-pressed="true">Все</button><button class="chip" data-f="site" aria-pressed="false">Сайты</button><button class="chip" data-f="app" aria-pressed="false">Веб-приложения</button>
+</div>
+<div class="cards" id="cards"></div>
+</section>
+<section id="services">
+<h2>Что могу сделать</h2>
+<p class="sub">Срок и цену называю после короткого разговора о задаче.</p>
+<div class="svc">
+<div><h3>Сайт для бизнеса</h3><p>Лендинг или сайт на несколько страниц: услуги, цены, форма заявки. Быстрый и удобный на телефоне.</p></div>
+<div><h3>Интернет-магазин</h3><p>Каталог, корзина, оформление заказа и админка для товаров.</p></div>
+<div><h3>Telegram-бот и Mini App</h3><p>Каталог, заказы, подписки и оплата прямо в Telegram.</p></div>
+<div><h3>Веб-приложение</h3><p>Личные кабинеты, панели управления, внутренние сервисы.</p></div>
+<div><h3>Доработка проекта</h3><p>Исправлю ошибки, ускорю сайт, добавлю функции в существующий код.</p></div>
+</div>
+</section>
+<section id="stack">
+<h2>Чем работаю</h2><p class="sub"></p>
+<div class="stack">
+<div><h3>Фронтенд</h3><p>React, Next.js, TypeScript, JavaScript, Tailwind CSS, Zustand, Vite</p></div>
+<div><h3>Бэкенд</h3><p>Node.js, REST API, подключение внешних сервисов и оплаты</p></div>
+<div><h3>Telegram</h3><p>Боты и Mini App на Bot API</p></div>
+<div><h3>Запуск</h3><p>Git и GitHub, деплой на Vercel и Netlify, адаптивная вёрстка</p></div>
+</div>
+</section>
+<section id="process">
+<h2>Как работаю</h2><p class="sub">Порядок один для сайта и для приложения.</p>
+<ol class="steps">
+<li><span>Обсуждаем задачу и фиксируем ТЗ письменно.</span></li>
+<li><span>Называю цену и срок, беру предоплату 30–50%.</span></li>
+<li><span>Показываю промежуточный результат, правки в рамках согласованных кругов.</span></li>
+<li><span>Сдаю проект, исходники передаю после финальной оплаты.</span></li>
+<li><span>Предлагаю поддержку после запуска.</span></li>
+</ol>
+</section>
+<section id="contact" style="padding-top:0">
+<div class="contact">
+<h2>Расскажите, что нужно сделать</h2>
+<p class="sub">Напишите в Telegram, отвечу в тот же день. Опишите задачу двумя-тремя предложениями, остальное уточню сам.</p>
+<div class="btns">
+<!-- ЗАМЕНИ your_nick на свой ник в Telegram и почту ниже -->
+<a class="btn main" href="https://t.me/SkwiZy_xblaaa">Написать в Telegram</a>
+<a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=vladpustavetov@gmail.com" target="_blank">Написать в Gmail</a>
+<a class="btn" href="https://github.com/Angel0070">GitHub</a>
+</div></div>
+</section>
+<footer>© 2026 Влад. Сделано вручную на HTML, CSS и JavaScript.</footer>
+</div>
+<a class="fab" href="#contact">Написать Владу</a>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><h3 id="dt"></h3><button class="x" id="dx" aria-label="Закрыть">×</button></div>
+<div class="gal"><button class="nav" id="prev" aria-label="Предыдущий скриншот">‹</button><div class="stage" id="stage"></div><button class="nav" id="next" aria-label="Следующий скриншот">›</button></div>
+<div class="thumbs" id="thumbs"></div>
+<div class="dinfo"><p id="dd"></p><div class="tags" id="dtags"></div><div class="links" id="dl"></div></div>
+</dialog>
+<script>
+// Скриншоты проекта: впиши пути или ссылки в массив imgs, например imgs:["wb-1.png","wb-2.png"]. Первый можно продублировать в img для обложки. Ссылку на живую версию — в поле demo. Пока imgs пустой, в окне показаны три заглушки.
+var P=[
+{t:"Клон Wildberries",c:"app",d:"Интернет-магазин по образцу маркетплейса: каталог, карточки товаров, корзина, поиск. Учебный демо-проект.",tags:["React"],img:"image/Wb/WbClone1.png",imgs:["image/Wb/WbClone1.png","image/Wb/WbClone2.jpg","image/Wb/Wbclone3.jpg", "image/Wb/WbClone4.jpg", "image/Wb/WbClone5.jpg", "image/Wb/WbClone6.jpg"],demo:"",gh:"",h:300},
+{t:"Latun Barbershop",c:"site",d:"Сайт барбершопа: услуги, мастера, цены, запись. Адаптивная вёрстка под телефон.",tags:["Сайт","Вёрстка"],img:"image/Latun-barbershop/latun-barbershop1.jpg",imgs:["image/Latun-barbershop/latun-barbershop1.jpg", "image/Latun-barbershop/latun-barbershop2.jpg", "image/Latun-barbershop/latun-barbershop3.jpg", "image/Latun-barbershop/latun-barbershop4.jpg"],demo:"https://angel0070.github.io/latun-barbershop/",gh:"https://github.com/Angel0070/latun-barbershop",h:28},
+{t:"Black Label Barbershop",c:"site",d:"Тёмный сайт для барбершопа с акцентом на атмосферу и онлайн-запись.",tags:["Сайт","Вёрстка"],img:"image/black-label-barbershop/black-label-barbershop1.jpg",imgs:["image/black-label-barbershop/black-label-barbershop1.jpg", "image/black-label-barbershop/black-label-barbershop2.jpg", "image/black-label-barbershop/black-label-barbershop3.jpg", "image/black-label-barbershop/black-label-barbershop4.jpg", "image/black-label-barbershop/black-label-barbershop5.jpg"],demo:"https://angel0070.github.io/black-label-barbershop/",gh:"https://github.com/Angel0070/black-label-barbershop",h:340},
+{t:"Trello-клон",c:"app",d:"Доски с карточками, перетаскивание, тёмная тема и статистика с графиками. Учебный демо-проект.",tags:["React","TypeScript","Tailwind","Zustand"],img:"image/Trello-clone/trello-clone1.jpg",imgs:["image/Trello-clone/trello-clone1.jpg", "image/Trello-clone/trello-clone2.jpg", "image/Trello-clone/trello-clone3.jpg", "image/Trello-clone/trello-clone4.jpg"],demo:"https://angel0070.github.io/trello-clone/",gh:"https://github.com/Angel0070/trello-clone",h:160},
+{t:"Клон Telegram",c:"app",d:"Мессенджер с чатами в реальном времени. Учебный демо-проект.",tags:["React","TypeScript","Node.js"],img:"image/Tg-clone/tg-clone1.jpg",imgs:["image/Tg-clone/tg-clone1.jpg", "image/Tg-clone/tg-clone2.jpg", "image/Tg-clone/tg-clone3.jpg", "image/Tg-clone/tg-clone4.jpg", "image/Tg-clone/tg-clone5.jpg", "image/Tg-clone/tg-clone6.jpg"],demo:"",gh:"https://github.com/Angel0070/tg-clone",h:200},
+{t:"Weather Dashboard",c:"app",d:"Прогноз погоды с автодополнением городов, геолокацией и тёмной темой.",tags:["React","TypeScript","Open-Meteo API"],img:"image/Weather-dashboard/weather-dashboard1.jpg",imgs:["image/Weather-dashboard/weather-dashboard1.jpg", "image/Weather-dashboard/weather-dashboard2.jpg"],demo:"https://angel0070.github.io/weather-dashboard/",gh:"https://github.com/Angel0070/weather-dashboard",h:190}
+];
+var box=document.getElementById("cards"),dlg=document.getElementById("dlg"),stage=document.getElementById("stage"),thumbs=document.getElementById("thumbs"),cur=0,idx=0;
+function bg(p,k){return'linear-gradient(135deg,hsl('+((p.h+k*35)%360)+' 72% 46%),hsl('+((p.h+k*35+45)%360)+' 72% 30%))'}
+function show(f){
+box.innerHTML=P.filter(function(p){return f==="all"||p.c===f}).map(function(p){
+var inner=p.img?'<img src="'+p.img+'" alt="Скриншот: '+p.t+'" loading="lazy">':'<div class="mk"><i></i><i></i><i></i></div><em>Здесь будет скриншот</em>';
+var l=(p.demo?'<a href="'+p.demo+'">Открыть демо</a>':'')+(p.gh?'<a href="'+p.gh+'">Код на GitHub</a>':'');
+return '<article class="card" tabindex="0" role="button" aria-label="Открыть проект: '+p.t+'" data-i="'+P.indexOf(p)+'"><div class="shot" style="background:'+bg(p,0)+'">'+inner+'<span class="open">Смотреть</span></div><div class="body"><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="tags">'+p.tags.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div>'+(l?'<div class="links">'+l+'</div>':'')+'</div></article>';
+}).join("");
+}
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});show(b.dataset.f)})});
+show("all");
+function slides(p){return p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[])}
+function draw(){
+var p=P[cur],s=slides(p),n=s.length||3;
+stage.innerHTML=s.length?'<img src="'+s[idx]+'" alt="Скриншот '+(idx+1)+' из '+n+': '+p.t+'">':'<div style="width:100%;height:100%;display:grid;place-items:center;background:'+bg(p,idx)+'">Здесь будет скриншот '+(idx+1)+' из '+n+'</div>';
+thumbs.innerHTML='';
+for(var k=0;k<n;k++){(function(k){var b=document.createElement("button");b.setAttribute("aria-label","Скриншот "+(k+1));b.setAttribute("aria-current",k===idx);b.innerHTML=s.length?'<img src="'+s[k]+'" alt="">':'<div style="width:100%;height:100%;background:'+bg(p,k)+'"></div>';b.onclick=function(){idx=k;draw()};thumbs.appendChild(b)})(k)}
+var v=n>1?"":"none";document.getElementById("prev").style.display=v;document.getElementById("next").style.display=v;
+}
+function step(d){var n=slides(P[cur]).length||3;idx=(idx+d+n)%n;draw()}
+function openP(i){cur=i;idx=0;var p=P[i];
+document.getElementById("dt").textContent=p.t;document.getElementById("dd").textContent=p.d;
+document.getElementById("dtags").innerHTML=p.tags.map(function(x){return'<span>'+x+'</span>'}).join("");
+document.getElementById("dl").innerHTML=(p.demo?'<a href="'+p.demo+'">Открыть демо</a>':'')+(p.gh?'<a href="'+p.gh+'">Код на GitHub</a>':'');
+draw();dlg.showModal()}
+box.addEventListener("click",function(e){if(e.target.closest("a"))return;var c=e.target.closest(".card");if(c)openP(+c.dataset.i)});
+box.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openP(+e.target.dataset.i)}});
+document.getElementById("prev").onclick=function(){step(-1)};document.getElementById("next").onclick=function(){step(1)};
+document.getElementById("dx").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+var tx=0;stage.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
+</script>
+</body>
+</html>
